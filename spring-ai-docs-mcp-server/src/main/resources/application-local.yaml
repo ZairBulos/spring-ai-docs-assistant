@@ -1,0 +1,12 @@
+logging:
+  level:
+    root: info
+    io.github.zairbulos: debug
+    org.springframework.ai: debug
+    io.modelcontextprotocol.server: debug
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
