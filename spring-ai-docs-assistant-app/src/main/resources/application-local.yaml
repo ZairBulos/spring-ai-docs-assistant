@@ -1,0 +1,28 @@
+spring:
+  ai:
+    chat:
+      client:
+        observations:
+          log-prompt: true
+          log-completion: true
+      observations:
+        log-prompt: true
+        log-completion: true
+        include-error-logging: true
+    tools:
+      observations:
+        include-content: true
+
+logging:
+  level:
+    root: info
+    io.github.zairbulos: debug
+    org.springframework.ai: debug
+    io.modelcontextprotocol.client: debug
+    io.modelcontextprotocol.spec: debug
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
