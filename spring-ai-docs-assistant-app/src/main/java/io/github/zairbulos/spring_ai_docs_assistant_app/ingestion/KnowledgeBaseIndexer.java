@@ -50,7 +50,7 @@ class KnowledgeBaseIndexer {
 
         // Transform
         var splitter = TokenTextSplitter.builder()
-                .withChunkSize(500)
+                .withChunkSize(800)
                 .withMinChunkLengthToEmbed(25)
                 .build();
         var chunks = splitter.apply(documents);
