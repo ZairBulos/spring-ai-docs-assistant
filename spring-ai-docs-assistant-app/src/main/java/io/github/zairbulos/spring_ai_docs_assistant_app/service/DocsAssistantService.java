@@ -4,6 +4,7 @@ import io.github.zairbulos.spring_ai_docs_assistant_app.dto.DocsAssistantRespons
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
 import org.springframework.ai.chat.prompt.PromptTemplate;
+import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Value;
@@ -37,10 +38,11 @@ public class DocsAssistantService {
                 .build();
     }
 
-    public DocsAssistantResponse chat(String question) {
+    public DocsAssistantResponse chat(final String question, final String conversationId) {
         return chatClient
                 .prompt()
                 .user(question)
+                .advisors(SessionAdvisors.session(conversationId))
                 .advisors(ragAdvisor)
                 .call()
                 .entity(DocsAssistantResponse.class);
